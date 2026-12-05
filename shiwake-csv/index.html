@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopifyの売上を確定申告用の仕訳CSVに｜弥生・マネーフォワード・freee対応</title>
+<meta name="description" content="Shopifyの注文CSVとShopifyペイメントの入金CSVから、弥生会計・マネーフォワード クラウド会計・freee会計に取り込める仕訳CSVを作ります。税率別（10%・8%）、決済方法別の売掛金、決済手数料まで。データはブラウザの外に出ません。">
+<link rel="canonical" href="https://kohaku-ai-lab.github.io/tools/shiwake-csv/">
+<meta property="og:title" content="Shopifyの売上を確定申告用の仕訳CSVに">
+<meta property="og:description" content="注文と入金のCSVを入れるだけ。弥生・マネーフォワード・freeeに取り込める仕訳を作ります。">
+<meta property="og:type" content="website">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="82fb71aa-b25e-463a-a982-ad14ba26fe72" data-domains="kohaku-ai-lab.github.io"></script>
+<style>
+  :root { --ink:#1f2328; --muted:#5b636e; --line:#d8dde3; --soft:#f6f7f9; --brand:#b4690e; --brand-ink:#7a4507; --ok:#1a7f37; --warn:#9a3412; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; color:var(--ink); line-height:1.75; background:#fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; font-size:14px; }
+  header b { color:var(--brand-ink); letter-spacing:.02em; }
+  h1 { font-size: 28px; line-height:1.4; margin: 40px 0 12px; }
+  .lead { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-top:8px; }
+  ol.steps { padding-left: 1.4em; margin: 0 0 8px; }
+  ol.steps li { margin-bottom: 6px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:20px; margin: 16px 0; background:#fff; }
+  .card.soft { background:var(--soft); }
+  label { display:block; font-weight:600; font-size:14px; margin: 14px 0 6px; }
+  label small { font-weight:400; color:var(--muted); }
+  input[type=file] { font-size:14px; }
+  select, input[type=month], input[type=text] { font: inherit; font-size:15px; padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  input[type=text] { width: 100%; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:end; }
+  .row > div { flex: 1 1 180px; }
+  button, .btn { display:inline-block; font: inherit; font-weight:700; font-size:15px; padding:10px 20px; border-radius:8px; border:0; background:var(--brand); color:#fff; cursor:pointer; text-decoration:none; }
+  button:disabled { background:#c9ced4; cursor:not-allowed; }
+  .btn.ghost { background:#fff; color:var(--brand-ink); border:1px solid var(--brand); }
+  .err { color:var(--warn); font-weight:600; min-height:1em; }
+  .sums { display:flex; gap:12px; flex-wrap:wrap; margin: 4px 0 12px; }
+  .sums div { flex:1 1 150px; background:var(--soft); border-radius:8px; padding:10px 14px; }
+  .sums span { display:block; font-size:12px; color:var(--muted); }
+  .sums strong { font-size:20px; }
+  ul.notes { font-size:14px; color:var(--muted); padding-left:1.2em; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td:nth-child(1), td:nth-child(4) { white-space:nowrap; }
+  td:nth-child(4) { text-align:right; }
+  .scroll { overflow-x:auto; }
+  .locked { border-left:4px solid var(--brand); background:#fff7ed; padding:12px 16px; border-radius:6px; margin:12px 0; font-size:15px; }
+  .price { font-size:22px; font-weight:800; }
+  dl.faq dt { font-weight:700; margin-top:18px; }
+  dl.faq dd { margin:4px 0 0; color:var(--muted); }
+  footer { border-top:1px solid var(--line); margin-top:64px; padding:20px 0 40px; font-size:13px; color:var(--muted); }
+  footer a { color:inherit; }
+  @media (max-width:600px){ h1{font-size:23px;} }
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>こはく研究所</b><span>Shopify の店のための経理ツール</span></div></header>
+<main class="wrap">
+  <h1>Shopifyの売上を、確定申告用の仕訳CSVに</h1>
+  <p class="lead">注文のCSVと、Shopify ペイメントの入金のCSVを入れるだけで、弥生会計・マネーフォワード クラウド会計・freee会計に取り込める仕訳を作ります。税率別（10%・8%）の売上、決済方法ごとの売掛金、決済手数料まで分けて出します。</p>
+
+  <div class="card soft">
+    <b>ファイルはこのページの中だけで処理します。</b>注文や入金のデータはどこにも送信されません。インターネットを切った状態でも動きます。
+  </div>
+
+  <p style="font-size:14px"><a href="guide/" style="color:var(--brand-ink);text-decoration:underline">Shopifyの売上の仕訳の付け方（解説）</a></p>
+
+  <h2>使い方</h2>
+  <ol class="steps">
+    <li>Shopify の管理画面で「注文管理」→「エクスポート」を押し、期間を選んで CSV を書き出します（必須）。</li>
+    <li>Shopify ペイメントを使っている場合は、「財務」→「入金」→「取引を表示」→「エクスポート」で「日付別のアイテム」を書き出します（任意）。入金と手数料の仕訳も作れます。</li>
+    <li>下で2つのファイルを選び、会計ソフトを選んでダウンロードします。</li>
+    <li>会計ソフトの仕訳インポートで取り込みます。最初の1回は科目の対応付けを確認してください。</li>
+  </ol>
+
+  <h2>仕訳を作る</h2>
+  <div class="card">
+    <label for="orders">1. 注文のCSV <small>（orders_export.csv）</small></label>
+    <input id="orders" type="file" accept=".csv,text/csv">
+    <label for="payouts">2. Shopify ペイメントの入金の取引CSV <small>（任意）</small></label>
+    <input id="payouts" type="file" accept=".csv,text/csv">
+    <div class="row">
+      <div>
+        <label for="software">会計ソフト</label>
+        <select id="software">
+          <option value="yayoi">弥生会計（Shift_JIS）</option>
+          <option value="moneyforward">マネーフォワード クラウド会計</option>
+          <option value="freee">freee会計</option>
+        </select>
+      </div>
+      <div id="encoding-row">
+        <label for="encoding">文字コード</label>
+        <select id="encoding"><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option></select>
+      </div>
+      <div>
+        <label for="rate">税の行が無い注文の税率</label>
+        <select id="rate"><option value="10">10%</option><option value="8">8%（軽減）</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="from">期間（から）</label><input id="from" type="month"></div>
+      <div><label for="to">期間（まで）</label><input id="to" type="month"></div>
+    </div>
+    <p id="error" class="err" role="alert"></p>
+
+    <div id="result" hidden>
+      <div class="sums">
+        <div><span>売上（税込・返金を引いた額）</span><strong id="sum-sales"></strong></div>
+        <div><span>Shopify ペイメントの入金</span><strong id="sum-deposits"></strong></div>
+        <div><span>仕訳の伝票</span><strong id="sum-vouchers"></strong></div>
+      </div>
+      <p id="receivable" style="font-size:14px"></p>
+      <ul id="notes" class="notes"></ul>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>日付</th><th>借方</th><th>貸方</th><th>金額</th><th>摘要</th></tr></thead>
+          <tbody id="preview"></tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted)">最初の8行だけ表示しています。</p>
+      <div id="locked" class="locked" hidden>
+        3か月分までは無料で出力できます。いま選んでいる期間は <b id="locked-months"></b> か月です。期間を3か月以内にするか、下の「1年分の出力」をご利用ください。
+      </div>
+      <button id="download" type="button">仕訳CSVをダウンロード</button>
+    </div>
+  </div>
+
+  <h2>料金</h2>
+  <div class="card">
+    <p style="margin-top:0">3か月分までの出力は無料です。1年分（例：2026年1月〜12月）をまとめて出すときは、解除キーをお求めください。</p>
+    <p><span class="price" id="price"></span><br><small style="color:var(--muted)">月額ではありません。キーの年までのデータ（2026年分のキーなら2026年以前）を何度でも出力できます。</small></p>
+    <a id="buy" class="btn" href="#" rel="noopener">1年分の出力キーを買う</a>
+    <p id="buy-soon" hidden style="color:var(--muted)">1年分の出力キーは12月中旬から販売します。それまでは3か月ずつ無料で出力できます。</p>
+    <form id="key-form" hidden>
+      <label for="key">購入済みのキー</label>
+      <div class="row"><div style="flex:4 1 280px"><input id="key" type="text" autocomplete="off" spellcheck="false" placeholder="KL1. から始まる文字列"></div><div style="flex:0 0 auto"><button type="submit" class="btn ghost">使う</button></div></div>
+      <p id="key-msg" style="font-size:14px"></p>
+    </form>
+  </div>
+
+  <h2>よくある質問</h2>
+  <dl class="faq">
+    <dt>どんな仕訳になりますか？</dt>
+    <dd>売上は注文の日に「売掛金（決済方法）／売上高（税率別）」で、1日分をまとめて計上します。Shopify ペイメントの入金は入金日に「普通預金／売掛金」、手数料は「支払手数料／売掛金」です。税込経理です。</dd>
+    <dt>返金はどう扱いますか？</dt>
+    <dd>注文のCSVには返金の日が入っていないため、注文の日に「売上高／売掛金」で差し引きます。年をまたいだ返金だけ、会計ソフトで日付を直してください。</dd>
+    <dt>代引き・銀行振込・PayPay・KOMOJU は？</dt>
+    <dd>決済方法ごとに売掛金の補助科目を分けます。入金の照合は会計ソフト側で行ってください。期間の終わりに入金待ちの額も表示します。</dd>
+    <dt>決済手数料の税区分は？</dt>
+    <dd>Shopify ペイメントの決済手数料は非課税として「対象外」で出します。扱いが違う場合は取り込み時に変更できます。</dd>
+    <dt>このまま申告に使って大丈夫ですか？</dt>
+    <dd>取り込み前に、売上の合計が Shopify の「財務」→「レポート」と合っているか確かめてください。判断に迷う取引は税理士や税務署にご相談ください。</dd>
+    <dt>アプリ版はありますか？</dt>
+    <dd>Shopify の管理画面の中で毎月自動で仕訳を作る「仕訳CSV」アプリを準備しています。</dd>
+  </dl>
+</main>
+<footer><div class="wrap">こはく研究所（Kohaku-labs） ／ X <a href="https://x.com/AKLaboratory" rel="noopener">@AKLaboratory</a> ／ お問い合わせ：kohakulabs.support@gmail.com</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

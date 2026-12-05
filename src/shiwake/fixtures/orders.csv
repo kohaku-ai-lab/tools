@@ -1,0 +1,7 @@
+Name,Email,Financial Status,Paid at,Fulfillment Status,Fulfilled at,Accepts Marketing,Currency,Subtotal,Shipping,Taxes,Total,Discount Code,Discount Amount,Shipping Method,Created at,Lineitem quantity,Lineitem name,Lineitem price,Canceled at,Payment Method,Refunded Amount,Outstanding Balance,Id,Tax 1 Name,Tax 1 Value,Tax 2 Name,Tax 2 Value
+#1001,a@example.com,paid,2026-01-05 10:00:00 +0900,fulfilled,,no,JPY,3300,0,300,3300,,0,,2026-01-05 09:59:00 +0900,1,"Tシャツ, 白",3300,,Shopify Payments,0,0,1,JCT 10%,300,,
+#1002,b@example.com,partially_refunded,2026-01-05 12:00:00 +0900,fulfilled,,no,JPY,2160,1100,280,3260,,0,,2026-01-05 11:59:00 +0900,1,お茶,2160,,Shopify Payments,1080,0,2,JCT 8%,160,JCT 10%,100
+#1002,,,,,,,,,,,,,,,,1,おまけ,0,,,,,,,,,
+#1003,c@example.com,pending,,unfulfilled,,no,JPY,5500,0,500,5500,,0,,2026-02-10 08:00:00 +0900,1,バッグ,5500,,Bank Deposit,0,5500,3,JCT 10%,500,,
+#1004,d@example.com,voided,,,,no,JPY,1100,0,100,1100,,0,,2026-02-11 08:00:00 +0900,1,靴下,1100,2026-02-11 09:00:00 +0900,Shopify Payments,0,0,4,JCT 10%,100,,
+#1005,e@example.com,paid,2026-04-01 08:00:00 +0900,,,no,JPY,1100,0,100,1100,,0,,2026-04-01 08:00:00 +0900,1,靴下,1100,,Shopify Payments,0,0,5,JCT 10%,100,,
