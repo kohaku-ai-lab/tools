@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopifyの売上を確定申告の帳簿に付ける方法｜入金・手数料・10%と8%</title>
+<meta name="description" content="Shopifyペイメントの入金額と売上が合わない理由と、売上・入金・決済手数料の仕訳の付け方。10%と8%が混ざる店、代引き・銀行振込の扱いも。弥生・マネーフォワード・freee向け。">
+<link rel="canonical" href="https://kohaku-ai-lab.github.io/tools/shiwake-csv/guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shopifyの売上を確定申告の帳簿に付ける方法">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="82fb71aa-b25e-463a-a982-ad14ba26fe72" data-domains="kohaku-ai-lab.github.io"></script>
+<style>
+  :root { --ink:#1f2328; --muted:#5b636e; --line:#d8dde3; --soft:#f6f7f9; --brand:#b4690e; --brand-ink:#7a4507; --ok:#1a7f37; --warn:#9a3412; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; color:var(--ink); line-height:1.75; background:#fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:56px; font-size:14px; }
+  header b { color:var(--brand-ink); letter-spacing:.02em; }
+  h1 { font-size: 28px; line-height:1.4; margin: 40px 0 12px; }
+  .lead { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-top:8px; }
+  ol.steps { padding-left: 1.4em; margin: 0 0 8px; }
+  ol.steps li { margin-bottom: 6px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:20px; margin: 16px 0; background:#fff; }
+  .card.soft { background:var(--soft); }
+  label { display:block; font-weight:600; font-size:14px; margin: 14px 0 6px; }
+  label small { font-weight:400; color:var(--muted); }
+  input[type=file] { font-size:14px; }
+  select, input[type=month], input[type=text] { font: inherit; font-size:15px; padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  input[type=text] { width: 100%; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:end; }
+  .row > div { flex: 1 1 180px; }
+  button, .btn { display:inline-block; font: inherit; font-weight:700; font-size:15px; padding:10px 20px; border-radius:8px; border:0; background:var(--brand); color:#fff; cursor:pointer; text-decoration:none; }
+  button:disabled { background:#c9ced4; cursor:not-allowed; }
+  .btn.ghost { background:#fff; color:var(--brand-ink); border:1px solid var(--brand); }
+  .err { color:var(--warn); font-weight:600; min-height:1em; }
+  .sums { display:flex; gap:12px; flex-wrap:wrap; margin: 4px 0 12px; }
+  .sums div { flex:1 1 150px; background:var(--soft); border-radius:8px; padding:10px 14px; }
+  .sums span { display:block; font-size:12px; color:var(--muted); }
+  .sums strong { font-size:20px; }
+  ul.notes { font-size:14px; color:var(--muted); padding-left:1.2em; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td:nth-child(1), td:nth-child(4) { white-space:nowrap; }
+  td:nth-child(4) { text-align:right; }
+  .scroll { overflow-x:auto; }
+  .locked { border-left:4px solid var(--brand); background:#fff7ed; padding:12px 16px; border-radius:6px; margin:12px 0; font-size:15px; }
+  .price { font-size:22px; font-weight:800; }
+  dl.faq dt { font-weight:700; margin-top:18px; }
+  dl.faq dd { margin:4px 0 0; color:var(--muted); }
+  footer { border-top:1px solid var(--line); margin-top:64px; padding:20px 0 40px; font-size:13px; color:var(--muted); }
+  footer a { color:inherit; }
+  @media (max-width:600px){ h1{font-size:23px;} }
+  main p, main li { font-size:16px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>こはく研究所</b><span>Shopify の店のための経理ツール</span></div></header>
+<main class="wrap">
+<h1>Shopifyの売上を確定申告の帳簿に付ける方法</h1>
+<p class="lead">Shopifyペイメントの入金・決済手数料・10%と8%の売上を、会計ソフトにどう入れるか。2026年12月時点の画面とCSVをもとにまとめました。</p>
+
+<p>Shopify で販売していると、確定申告の前に「売上はいくら？」「入金額と合わないのはなぜ？」で手が止まりがちです。この記事では、Shopify の売上を会計ソフトに入れるときの考え方と、手作業を減らす手順をまとめます。</p>
+
+<h2>入金額と売上が合わない理由</h2>
+<p>Shopify ペイメントは、お客さんの支払いから決済手数料を差し引いた額を口座に振り込みます。返金があれば、その分も差し引かれます。口座に入った額をそのまま売上にすると、売上が少なくなり、手数料が帳簿から消えてしまいます。</p>
+
+<h2>正しい付け方（税込経理の例）</h2>
+<ol class="steps">
+<li>注文があった日に、売上を全額計上する：<b>売掛金（Shopifyペイメント）／売上高</b></li>
+<li>入金があった日に、口座に入った額を計上する：<b>普通預金／売掛金（Shopifyペイメント）</b></li>
+<li>同じ日に、差し引かれた手数料を計上する：<b>支払手数料／売掛金（Shopifyペイメント）</b></li>
+</ol>
+<p>この3つで、売掛金は入金のたびに0に戻ります。0にならなければ、取り込み漏れか二重計上のどちらかです。</p>
+
+<h2>10%と8%が混ざる店</h2>
+<p>食品と雑貨を両方売る店では、売上を税率ごとに分ける必要があります。Shopify の注文CSVには「Tax 1 Name」「Tax 1 Value」の列があり、税率ごとの税額が入っています。税額から税込の売上を戻して、10%と8%に分けます。</p>
+
+<h2>代引き・銀行振込・PayPay</h2>
+<p>Shopify ペイメント以外の決済は、決済方法ごとに売掛金の補助科目を分けておくと、どこからの入金待ちなのかがすぐ分かります。</p>
+
+<h2>手作業を減らす</h2>
+<p>注文のCSV（「注文管理」→「エクスポート」）と、Shopify ペイメントの入金の取引CSV（「財務」→「入金」→「取引を表示」→「エクスポート」）があれば、上の仕訳はまとめて作れます。</p>
+<div class="card soft">
+<p style="margin-top:0">こはく研究所の<b>「Shopifyの売上を仕訳CSVに」</b>は、この2つのCSVを入れるだけで弥生・マネーフォワード・freee用の仕訳CSVを作ります。ファイルはブラウザの中だけで処理し、外には送りません。3か月分までは無料です。</p>
+<a class="btn" href="../?utm_source=guide">ツールを使う</a>
+</div>
+
+<h2>取り込む前の確認</h2>
+<p>取り込んだら、売上の合計が Shopify の「財務」→「レポート」の金額と合っているか確かめてください。判断に迷う取引は、税理士や税務署に相談してください。</p>
+</main>
+<footer><div class="wrap">こはく研究所（Kohaku-labs） ／ X <a href="https://x.com/AKLaboratory" rel="noopener">@AKLaboratory</a> ／ お問い合わせ：kohakulabs.support@gmail.com</div></footer>
+</body>
+</html>
