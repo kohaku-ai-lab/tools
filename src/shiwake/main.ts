@@ -1,7 +1,6 @@
 // 画面。ファイルは読み込んだブラウザの中だけで処理し、どこにも送らない（fetch は一切しない）。
 import { decodeBytes } from "./csv.ts";
-import { readOrders } from "./orders.ts";
-import { readPayouts } from "./payouts.ts";
+import { loadFiles } from "./load.ts";
 import { build, csvFor, defaultPeriod, FREE_MONTHS, monthsIn, type Period } from "./convert.ts";
 import { encodeCsv, type CsvEncoding } from "./lib/encoding.ts";
 import type { Software } from "./lib/export.ts";
@@ -19,10 +18,12 @@ const track = (name: string) => {
   }
 };
 
-const state: { entries: SaleEntry[]; deposits: Deposit[]; notes: string[]; license: License | null } = {
+const state: { entries: SaleEntry[]; deposits: Deposit[]; notes: string[]; loadError: string | null; license: License | null } = {
   entries: [],
   deposits: [],
   notes: [],
+  // 違うファイルを選んだときの案内。正しいファイルに選び直すまで消さない
+  loadError: null,
   license: null,
 };
 
@@ -39,8 +40,8 @@ function period(): Period {
 function render() {
   const out = $("result");
   const err = $("error");
-  err.textContent = "";
-  if (!state.entries.length && !state.deposits.length) {
+  err.textContent = state.loadError ?? "";
+  if (state.loadError || (!state.entries.length && !state.deposits.length)) {
     out.hidden = true;
     return;
   }
@@ -83,35 +84,27 @@ function render() {
 }
 
 async function load() {
-  const err = $("error");
-  err.textContent = "";
-  state.notes = [];
+  let r;
   try {
     const orders = await readFile($<HTMLInputElement>("orders"));
     const payouts = await readFile($<HTMLInputElement>("payouts"));
-    state.entries = [];
-    state.deposits = [];
-    if (orders) {
-      const r = readOrders(orders, { defaultRate: Number($<HTMLSelectElement>("rate").value) as 10 | 8 });
-      state.entries = r.entries;
-      state.notes.push(`注文 ${r.orders} 件を読み込みました。`, ...r.notes);
-    }
-    if (payouts) {
-      const r = readPayouts(payouts);
-      state.deposits = r.deposits;
-      state.notes.push(`Shopify ペイメントの入金 ${r.deposits.length} 回分を読み込みました。`, ...r.notes);
-    }
+    r = loadFiles({ orders, payouts }, { defaultRate: Number($<HTMLSelectElement>("rate").value) as 10 | 8 });
+  } catch (e) {
+    // ファイルそのものが開けなかったとき（文字コードが読めないなど）
+    r = { entries: [], deposits: [], notes: [], loaded: false, error: `ファイルを開けませんでした：${e instanceof Error ? e.message : String(e)}` };
+  }
+  state.entries = r.entries;
+  state.deposits = r.deposits;
+  state.notes = r.notes;
+  state.loadError = r.error;
+  if (r.loaded) {
     const dp = defaultPeriod([...state.entries.map((e) => e.date), ...state.deposits.map((d) => d.date)]);
     if (dp) {
       $<HTMLInputElement>("from").value = dp.from;
       $<HTMLInputElement>("to").value = dp.to;
     }
-    if (orders || payouts) track("shiwake_load");
-  } catch (e) {
-    state.entries = [];
-    state.deposits = [];
-    err.textContent = e instanceof Error ? e.message : String(e);
-  }
+    track("shiwake_load");
+  } else if (r.error) track("shiwake_wrong_file");
   render();
 }
 
