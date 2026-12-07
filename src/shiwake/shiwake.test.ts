@@ -6,6 +6,7 @@ import { readOrders, splitByRate } from "./orders.ts";
 import { readPayouts } from "./payouts.ts";
 import { build, csvFor, monthsIn, defaultPeriod } from "./convert.ts";
 import { signLicense, verifyLicense, covers } from "./license.ts";
+import { kindOf, loadFiles } from "./load.ts";
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
 
@@ -63,4 +64,41 @@ test("ライセンス：正しい署名だけ通り、年までを解除する",
   const forged = key.slice(0, -4) + (key.endsWith("AAAA") ? "BBBB" : "AAAA");
   assert.equal(await verifyLicense(forged, kp.publicKey), null);
   assert.equal(await verifyLicense("KL1.abc", kp.publicKey), null);
+});
+
+test("違うファイルを選んだとき：読み込みを止め、どの欄に何を選び直すかを案内する", () => {
+  const orders = fx("orders.csv");
+  const payouts = fx("payouts.csv");
+  const products = "Handle,Title,Body (HTML),Vendor,Variant SKU,Variant Price\ntshirt,Tシャツ,,,TS-1,3300\n";
+  const opt = { defaultRate: 10 as const };
+  // 1. 注文の欄に入金の取引CSV
+  const a = loadFiles({ orders: payouts, payouts: null }, opt);
+  assert.equal(a.loaded, false);
+  assert.equal(a.entries.length, 0);
+  assert.match(a.error ?? "", /「1\. 注文のCSV」に入金の取引CSV/);
+  assert.match(a.error ?? "", /エクスポート/);
+  // 2. 注文の欄に商品の CSV（別の種類）
+  const b = loadFiles({ orders: products, payouts: null }, opt);
+  assert.match(b.error ?? "", /注文の CSV ではないようです/);
+  assert.match(b.error ?? "", /orders_export\.csv/);
+  // 3. 入金の欄に注文のCSV（欄の取り違え）
+  const c = loadFiles({ orders, payouts: orders }, opt);
+  assert.equal(c.entries.length, 0);
+  assert.match(c.error ?? "", /「2\. 入金の取引CSV」に注文のCSV/);
+  // 空のファイル
+  assert.match(loadFiles({ orders: "", payouts: null }, opt).error ?? "", /空です/);
+  // 正しいファイルに選び直すと、案内が消えて集計に戻る
+  const ok = loadFiles({ orders, payouts }, opt);
+  assert.equal(ok.error, null);
+  assert.equal(ok.loaded, true);
+  assert.ok(ok.entries.length > 0 && ok.deposits.length > 0);
+  // 何も選んでいないときは案内も集計も出さない
+  assert.deepEqual(loadFiles({ orders: null, payouts: null }, opt), { entries: [], deposits: [], notes: [], error: null, loaded: false });
+});
+
+test("CSV の種類を見出しで見分ける", () => {
+  assert.equal(kindOf(fx("orders.csv")), "orders");
+  assert.equal(kindOf(fx("payouts.csv")), "payouts");
+  assert.equal(kindOf("Handle,Title\nx,y\n"), "other");
+  assert.equal(kindOf(""), "empty");
 });
