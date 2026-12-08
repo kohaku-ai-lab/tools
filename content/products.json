@@ -1,0 +1,99 @@
+{
+  "link_hub_url": "https://kohaku-ai-lab.github.io/tools/",
+  "books": [
+    {
+      "id": "book-001",
+      "title": "AI「半自動」仕事術 & 副業術",
+      "url": "https://www.amazon.co.jp/dp/B0HRZPSKKS",
+      "tagline": "毎日のルーチンをAIに任せて定時退社＆副業時間を作る実践ガイド"
+    },
+    {
+      "id": "book-002",
+      "title": "コピペで仕事が秒で終わる！AI「超時短」プロンプト大全",
+      "url": "https://www.amazon.co.jp/dp/B0HRZXZZC3",
+      "tagline": "そのまま貼るだけで議事録・メール・企画書が数分で終わるプロンプト集"
+    },
+    {
+      "id": "book-003",
+      "title": "スマホ脳・先延ばし癖をリセットする「超・集中」時間術",
+      "url": "https://www.amazon.co.jp/dp/B0HSKMLFT8",
+      "tagline": "意志力ゼロで勝手に体が動く！1日2時間の自由時間を生み出す「脳科学×環境デザイン」の全技術"
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool-001",
+      "title": "こはくのAI定時退社ラボ｜無料Webツール＆公式リンク集",
+      "url": "https://kohaku-ai-lab.github.io/tools/",
+      "tagline": "面倒なコピペ・集計・変換をワンクリックで終わらせる無料Webツール"
+    },
+    {
+      "id": "tool-scopeguard",
+      "app_key": "scopeguard",
+      "kicker": "WEB APP #01",
+      "category_badge": "フリーランス・制作会社向け",
+      "pricing_badge": "無料2案件 / Pro ¥980〜 / Team ¥4,980",
+      "cta_label": "アプリを開く →",
+      "is_gold": false,
+      "title": "ScopeGuard（業務スコープ整理・追加見積アプリ）",
+      "url": "https://scopeguard-web-production.up.railway.app",
+      "tagline": "追加要望のAI判定・実メール通知・改ざん検知ハッシュ付合意書PDF・承認ポータルで無償対応を防ぐWebアプリ"
+    },
+    {
+      "id": "tool-sellsnap",
+      "app_key": "sellsnap",
+      "kicker": "WEB APP #02",
+      "category_badge": "フリマ・EC出品自動化",
+      "pricing_badge": "無料枠あり / Pro ¥480〜 / Business ¥1,980",
+      "cta_label": "アプリを開く →",
+      "is_gold": false,
+      "title": "SellSnap（写真AI出品・送料診断アプリ）",
+      "url": "https://sellsnap-web-production.up.railway.app",
+      "tagline": "商品写真のGemini Vision自動出品生成・4大フリマ最安送料診断・手残り利益比較・Business一括CSV/越境英訳対応Webアプリ"
+    },
+    {
+      "id": "tool-ai-price-hub",
+      "app_key": "pricehub",
+      "kicker": "WEB APP #03",
+      "category_badge": "開発者・AI活用者向け",
+      "pricing_badge": "1日15回無料 / Pro ¥980 / Team ¥2,980/月",
+      "cta_label": "アプリを開く →",
+      "is_gold": false,
+      "title": "AI Price & Prompt Optimizer Hub（AI API料金比較・圧縮・SDK変換）",
+      "url": "https://ai-price-optimizer.kaitosakaiya.workers.dev",
+      "tagline": "最新LLM自動追従のAPI料金比較・Pro実LLM 3案圧縮・Team一括CI/CD API・SDK変換ができる開発者向けツール"
+    },
+    {
+      "id": "tool-adcompliance",
+      "app_key": "adcompliance",
+      "kicker": "WEB APP #04 🆕",
+      "category_badge": "薬機法・景表法・ステマ規制",
+      "pricing_badge": "1日3回無料 / Starter ¥4,980〜",
+      "cta_label": "アプリを開く →",
+      "is_gold": true,
+      "title": "AdCompliance Guard（薬機法・景表法チェッカー）",
+      "url": "https://adcompliance-guard-production.up.railway.app",
+      "tagline": "LP全文とバナー画像内文字（OCR）の薬機法・景表法リスクを自動スキャン＆継続監視・提出レポート生成するSaaS"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "sticker-author",
+      "title": "藍月こはく 公式LINEスタンプ一覧",
+      "url": "https://line.me/S/shop/sticker/author/5756393",
+      "tagline": "癒し系・キュート系＆12/20解禁あけおめスタンプ一覧"
+    },
+    {
+      "id": "sticker-001",
+      "title": "癒し系LINEスタンプ①",
+      "url": "https://line.me/S/sticker/38010368",
+      "tagline": "毎日使いやすい癒し系・キュート系LINEスタンプ"
+    },
+    {
+      "id": "sticker-002",
+      "title": "癒し系LINEスタンプ②",
+      "url": "https://line.me/S/sticker/37971150",
+      "tagline": "ほっこり可愛いLINEスタンプ第2弾"
+    }
+  ]
+}

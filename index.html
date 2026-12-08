@@ -4,6 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>こはくのAI定時退社ラボ｜無料時短ツール＆公式リンク集</title>
+  <meta name="description" content="登録不要・ブラウザ完結で使える無料時短ツール3選（プロンプト生成・コピペ整形・雑メモ集計）と、こはくのAI定時退社ラボ開発の4大AI Webアプリ（ScopeGuard / SellSnap / AI Price Hub / AdCompliance Guard）公式リンクハブ。" />
+  <link rel="canonical" href="https://kohaku-ai-lab.github.io/tools/" />
+  <link rel="icon" href="./kohaku_icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./kohaku_icon.png" />
+
+  <meta property="og:title" content="こはくのAI定時退社ラボ｜無料時短ツール＆公式リンク集" />
+  <meta property="og:description" content="登録不要のブラウザ完結時短ツール3選＋個人開発AIアプリ4選（ScopeGuard / SellSnap / AI Price Hub / AdCompliance Guard）の公式ハブ。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kohaku-ai-lab.github.io/tools/" />
+  <meta property="og:site_name" content="こはくのAI定時退社ラボ" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:image" content="https://kohaku-ai-lab.github.io/tools/og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@kohaku_Ai_labs" />
+  <meta name="twitter:title" content="こはくのAI定時退社ラボ｜無料時短ツール＆公式リンク集" />
+  <meta name="twitter:description" content="登録不要の無料時短ツール3選＆AI Webアプリ4選の公式ハブ。" />
+  <meta name="twitter:image" content="https://kohaku-ai-lab.github.io/tools/og-image.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "こはくのAI定時退社ラボ｜無料時短ツール＆公式リンク集",
+    "url": "https://kohaku-ai-lab.github.io/tools/",
+    "description": "ブラウザ完結の無料時短ツール3選と4つのAI Webアプリの公式リンクハブ",
+    "author": {
+      "@type": "Person",
+      "name": "藍月こはく",
+      "sameAs": [
+        "https://x.com/kohaku_Ai_labs",
+        "https://www.threads.net/@kohaku_Ai_labs",
+        "https://www.youtube.com/channel/UCZVli0BGb5g9-XIRWCPY62A"
+      ]
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #0b132b;
@@ -110,6 +149,13 @@
       border-radius: 18px;
       padding: 20px;
     }
+    .history-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      margin-top: 14px;
+      padding: 16px 20px;
+    }
     .panel.active { display: block; }
     .panel h2 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
     .panel p.desc { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
@@ -164,11 +210,53 @@
     .stat-box .val { font-size: 20px; font-weight: 800; color: var(--gold); }
     .stat-box .lbl { font-size: 12px; color: var(--muted); }
 
+    /* Quick Nav */
+    .quick-nav {
+      background: rgba(19, 31, 61, 0.78);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+    .quick-nav-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .quick-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .qnav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .qnav-chip:hover {
+      border-color: var(--gold);
+      background: rgba(56, 189, 248, 0.15);
+      color: #fff;
+    }
+
     /* Cards Grid */
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
+    }
+    .cards.apps-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
     .card {
       background: var(--bg-card);
@@ -183,7 +271,59 @@
     .card:hover { border-color: var(--gold); transform: translateY(-2px); }
     .card .kicker { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
     .card h3 { margin: 6px 0; font-size: 16px; }
+    .card .meta-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      margin-bottom: 6px;
+      margin-right: 6px;
+    }
+    .card .pricing-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-share {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+    .history-item.pinned {
+      border-color: rgba(250, 204, 21, 0.65);
+      background: rgba(250, 204, 21, 0.06);
+    }
+    .pin-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
     .card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .card .cta-link {
       display: inline-block;
       text-align: center;
@@ -196,6 +336,59 @@
       color: var(--accent);
     }
     .card .cta-link.gold { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+
+    /* History Panel */
+    .history-panel {
+      display: block;
+      margin-top: 14px;
+      padding: 16px 20px;
+    }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .history-header h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #0b132b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .history-meta {
+      font-size: 12px;
+      color: #cbd5e1;
+      flex: 1;
+      min-width: 180px;
+    }
+    .history-preview {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .history-empty {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
 
     .toast {
       position: fixed;
@@ -221,10 +414,9 @@
       .hero { flex-direction: column; text-align: center; }
       .grid-2 { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards.apps-grid { grid-template-columns: 1fr; }
     }
   </style>
-  <!-- アクセス解析（Umami Cloud・Cookieなし） -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="82fb71aa-b25e-463a-a982-ad14ba26fe72" data-domains="kohaku-ai-lab.github.io"></script>
 </head>
 <body>
   <div class="container">
@@ -234,18 +426,34 @@
         <span class="hero-badge">完全無料・登録不要・ブラウザ完結</span>
         <h1>こはくのAI定時退社ラボ｜時短ツール＆公式リンク集</h1>
         <p>毎日の面倒なコピペ・集計・文章作成を1クリックで片付けて、定時で帰ろう！データはすべてあなたのブラウザ内だけで処理されるので安全です。</p>
+        <div class="share-bar" aria-label="ハブをシェア">
+          <button type="button" class="btn btn-share" onclick="shareHubToX()">𝕏 シェア</button>
+          <button type="button" class="btn btn-share" onclick="shareHubToThreads()">Threads シェア</button>
+          <button type="button" class="btn btn-share" onclick="copyHubUrl()">🔗 URLコピー</button>
+        </div>
       </div>
     </section>
 
-    <div class="sec-title">
+    <nav class="quick-nav" aria-label="課題別クイックナビ">
+      <div class="quick-nav-title">🧭 あなたの課題から1クリックで選ぶ</div>
+      <div class="quick-nav-links">
+        <a class="qnav-chip" href="#free-tools">⏱️ 今すぐ登録不要でコピペ・集計時短</a>
+        <a class="qnav-chip" href="#card-pricehub">⚡ API代削減・プロンプト圧縮（AI Price Hub）</a>
+        <a class="qnav-chip" href="#card-scopeguard">🛡️ 受託の無料修正・追加見積対策（ScopeGuard）</a>
+        <a class="qnav-chip" href="#card-sellsnap">📦 フリマ写真AI出品・送料診断（SellSnap）</a>
+        <a class="qnav-chip" href="#card-adcompliance">⚖️ 広告・LPの薬機法/景表法チェック（AdCompliance Guard）</a>
+      </div>
+    </nav>
+
+    <div id="free-tools" class="sec-title">
       <span class="tag">無料Webツール 3選</span>
       <span>今すぐ使える時短ツール</span>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('t1', this)">① 定型プロンプト生成</button>
-      <button class="tab-btn" onclick="switchTab('t2', this)">② コピペ一括整形</button>
-      <button class="tab-btn" onclick="switchTab('t3', this)">③ 雑メモ瞬間集計＆CSV</button>
+      <button class="tab-btn active" data-tab="t1" onclick="switchTab('t1', this)">① 定型プロンプト生成</button>
+      <button class="tab-btn" data-tab="t2" onclick="switchTab('t2', this)">② コピペ一括整形</button>
+      <button class="tab-btn" data-tab="t3" onclick="switchTab('t3', this)">③ 雑メモ瞬間集計＆CSV</button>
     </div>
 
     <!-- Tool 1 -->
@@ -255,7 +463,7 @@
       <div class="grid-2">
         <div>
           <label>用途テンプレート</label>
-          <select id="t1-type" onchange="buildPrompt()">
+          <select id="t1-type" onchange="buildPrompt(); saveDrafts();">
             <option value="reply">メール・チャット返信を30秒で作成</option>
             <option value="minutes">会議メモから議事録＆タスク抽出</option>
             <option value="summary">長い資料・記事を3行で要点整理</option>
@@ -264,7 +472,7 @@
         </div>
         <div>
           <label>相手・トーン</label>
-          <select id="t1-tone" onchange="buildPrompt()">
+          <select id="t1-tone" onchange="buildPrompt(); saveDrafts();">
             <option value="丁寧なビジネス敬語（社外・上司向け）">丁寧なビジネス敬語（社外・上司向け）</option>
             <option value="簡潔で柔らかい敬語（社内チャット向け）">簡潔で柔らかい敬語（社内チャット向け）</option>
             <option value="箇条書き中心の超簡潔スタイル">箇条書き中心の超簡潔スタイル</option>
@@ -272,12 +480,20 @@
         </div>
       </div>
       <label>伝えたい要点・元メモ（雑な箇条書きでOK）</label>
-      <textarea id="t1-input" oninput="buildPrompt()" placeholder="例：明日の打ち合わせ15時に変更したい。資料は今夜中に送る。お詫びと確認依頼。"></textarea>
+      <textarea id="t1-input" oninput="buildPrompt(); saveDrafts();" placeholder="例：明日の打ち合わせ15時に変更したい。資料は今夜中に送る。お詫びと確認依頼。"></textarea>
       <label>生成結果（そのままコピーして使えます）</label>
       <textarea id="t1-output" readonly></textarea>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyText('t1-output')">📋 ワンクリックでコピー</button>
-        <button class="btn" onclick="document.getElementById('t1-input').value=''; buildPrompt();">クリア</button>
+        <button class="btn btn-primary" onclick="copyText('t1-output', 't1', '定型プロンプト')">📋 ワンクリックでコピー</button>
+        <button class="btn btn-gold" onclick="sendToApp('pricehub', 't1-output', 'AI Price Hub')">⚡ AI Price Hub で圧縮＆API試算</button>
+        <button class="btn" onclick="sendToApp('scopeguard', 't1-output', 'ScopeGuard')">🛡️ ScopeGuard で追加見積判定</button>
+        <button class="btn" onclick="sendToApp('adcompliance', 't1-output', 'AdCompliance Guard')">⚖️ AdCompliance Guard で表現チェック</button>
+        <button class="btn" onclick="document.getElementById('t1-input').value=''; buildPrompt(); saveDrafts();">クリア</button>
+      </div>
+      <div class="btn-row" style="margin-top:4px;">
+        <button type="button" class="btn btn-share" onclick="shareToolResultToX('t1')">𝕏 シェア</button>
+        <button type="button" class="btn btn-share" onclick="shareToolResultToThreads('t1')">Threads シェア</button>
+        <button type="button" class="btn btn-share" onclick="copyHubUrl()">🔗 URLコピー</button>
       </div>
     </section>
 
@@ -286,14 +502,25 @@
       <h2>② コピペ一瞬！テキスト一括クリーニング＆整形ツール</h2>
       <p class="desc">PDFやWebからコピペしたガタガタの文章・重複行・余計な空白をボタン1つで綺麗に整形します。</p>
       <label>元のテキストを貼り付け</label>
-      <textarea id="t2-text" placeholder="ここにPDFやチャットからコピペした雑な文章を貼り付けてください..."></textarea>
+      <textarea id="t2-text" oninput="saveDrafts()" placeholder="ここにPDFやチャットからコピペした雑な文章を貼り付けてください..."></textarea>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="cleanText('unwrap')">不要な改行をすべてつなぐ</button>
         <button class="btn btn-primary" onclick="cleanText('trim')">空行・前後スペースを削除</button>
         <button class="btn btn-primary" onclick="cleanText('dedupe')">重複している行を削除</button>
         <button class="btn btn-primary" onclick="cleanText('bullet')">各行を「・」箇条書き化</button>
         <button class="btn btn-gold" onclick="cleanText('halfwidth')">全角英数字・空白を半角化</button>
-        <button class="btn btn-success" onclick="copyText('t2-text')">📋 整形結果をコピー</button>
+        <button class="btn btn-success" onclick="copyText('t2-text', 't2', '整形テキスト')">📋 整形結果をコピー</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="sendToApp('pricehub', 't2-text', 'AI Price Hub')">⚡ AI Price Hub へ自動入力</button>
+        <button class="btn" onclick="sendToApp('sellsnap', 't2-text', 'SellSnap')">📦 SellSnap で出品文作成に使う</button>
+        <button class="btn" onclick="sendToApp('scopeguard', 't2-text', 'ScopeGuard')">🛡️ ScopeGuard でスコープ判定</button>
+        <button class="btn" onclick="sendToApp('adcompliance', 't2-text', 'AdCompliance Guard')">⚖️ AdCompliance Guard でチェック</button>
+      </div>
+      <div class="btn-row" style="margin-top:4px;">
+        <button type="button" class="btn btn-share" onclick="shareToolResultToX('t2')">𝕏 シェア</button>
+        <button type="button" class="btn btn-share" onclick="shareToolResultToThreads('t2')">Threads シェア</button>
+        <button type="button" class="btn btn-share" onclick="copyHubUrl()">🔗 URLコピー</button>
       </div>
     </section>
 
@@ -302,7 +529,7 @@
       <h2>③ 雑メモ・表データの瞬間集計＆Excel用TSV変換</h2>
       <p class="desc">金額や個数が混ざったメモを貼るだけで、合計・平均・最大/最小を自動計算。Excelにそのまま貼れる表変換もできます。</p>
       <label>数値やメモを貼り付け（例：交通費 1,280円 / ランチ 950 / カフェ 480円）</label>
-      <textarea id="t3-input" oninput="calcStats()" placeholder="例：&#10;交通費 1,280円&#10;備品 3,400円&#10;ランチ 950円"></textarea>
+      <textarea id="t3-input" oninput="calcStats(); saveDrafts();" placeholder="例：&#10;交通費 1,280円&#10;備品 3,400円&#10;ランチ 950円"></textarea>
       <div class="stats-grid">
         <div class="stat-box"><div class="val" id="st-count">0</div><div class="lbl">抽出数値数</div></div>
         <div class="stat-box"><div class="val" id="st-sum">0</div><div class="lbl">合計</div></div>
@@ -312,32 +539,81 @@
       <div class="btn-row">
         <button class="btn btn-primary" onclick="toTable('tsv')">Excel貼付用（タブ区切り）に変換</button>
         <button class="btn btn-primary" onclick="toTable('csv')">CSV（カンマ区切り）に変換</button>
-        <button class="btn btn-success" onclick="copyText('t3-output')">📋 変換結果をコピー</button>
+        <button class="btn btn-success" onclick="copyText('t3-output', 't3', '集計表データ')">📋 変換結果をコピー</button>
+        <button class="btn" onclick="sendToApp('scopeguard', 't3-output', 'ScopeGuard')">🛡️ ScopeGuard で追加見積に使う</button>
+        <button class="btn" onclick="sendToApp('sellsnap', 't3-output', 'SellSnap')">📦 SellSnap で原価・出品整理</button>
+        <button class="btn btn-gold" onclick="sendToApp('pricehub', 't3-output', 'AI Price Hub')">⚡ 集計データで API 試算へ</button>
+        <button class="btn" onclick="sendToApp('adcompliance', 't3-output', 'AdCompliance Guard')">⚖️ AdCompliance Guard でチェック</button>
       </div>
       <textarea id="t3-output" readonly placeholder="ここに表変換の結果が出ます"></textarea>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-share" onclick="shareToolResultToX('t3')">𝕏 シェア</button>
+        <button type="button" class="btn btn-share" onclick="shareToolResultToThreads('t3')">Threads シェア</button>
+        <button type="button" class="btn btn-share" onclick="copyHubUrl()">🔗 URLコピー</button>
+      </div>
+    </section>
+
+    <section id="recent-history" class="history-box">
+      <div class="history-header">
+        <h3>🕒 最近使った履歴＆📌ピン留め（最大10件・ピン留めは常時保持）</h3>
+        <button type="button" class="btn" style="padding:6px 12px;font-size:12px;" onclick="clearHistory()">未ピン履歴を消去</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
     </section>
 
     <!-- Apps -->
     <div class="sec-title">
-      <span class="tag">自社開発アプリ</span>
-      <span>業務効率化・便利Webアプリ</span>
+      <span class="tag">自社開発アプリ 4選</span>
+      <span>業務効率化・収益防衛 Webアプリ</span>
     </div>
-    <div class="cards">
-      <div class="card">
+    <div id="apps-grid" class="cards apps-grid">
+      <div class="card" id="card-scopeguard">
         <div>
           <div class="kicker">WEB APP #01</div>
           <h3>ScopeGuard</h3>
-          <p>プロジェクトや業務のスコープ・要件を整理して、手戻りやムダな作業を防ぐ便利Webアプリ。</p>
+          <span class="meta-badge">フリーランス・制作会社向け</span>
+          <span class="pricing-badge">無料2案件 / Pro ¥980〜 / Team ¥4,980</span>
+          <p>クライアントからの追加要望をAIが契約範囲と照合し、角が立たない返信案・追加見積を生成。実メール自動通知、改ざん検知ハッシュ付合意書PDF、ログイン不要の専用承認ポータルまで一気通貫で完結します。</p>
         </div>
-        <a class="cta-link" href="https://scopeguard-web-production.up.railway.app" target="_blank" rel="noopener">アプリを開く →</a>
+        <div class="card-actions">
+          <a class="cta-link" style="flex:1;" data-app-url="scopeguard" href="https://scopeguard-web-production.up.railway.app" target="_blank" rel="noopener">アプリを開く →</a>
+        </div>
       </div>
-      <div class="card">
+      <div class="card" id="card-sellsnap">
         <div>
           <div class="kicker">WEB APP #02</div>
           <h3>SellSnap</h3>
-          <p>出品・販売まわりの面倒な作業をサクッと効率化できるサポートWebアプリ。</p>
+          <span class="meta-badge">フリマ・EC出品自動化</span>
+          <span class="pricing-badge">無料枠あり / Pro ¥480〜 / Business ¥1,980</span>
+          <p>商品写真をアップロードするだけでGemini Visionがタイトル・状態・説明文を自動生成。メルカリ/Yahoo!フリマ/ラクマ/ヤフオクの最安送料診断（ポストmini等）と手残り利益比較・Business一括CSV/越境英訳まで対応。</p>
         </div>
-        <a class="cta-link" href="https://sellsnap-web-production.up.railway.app" target="_blank" rel="noopener">アプリを開く →</a>
+        <div class="card-actions">
+          <a class="cta-link" style="flex:1;" data-app-url="sellsnap" href="https://sellsnap-web-production.up.railway.app" target="_blank" rel="noopener">アプリを開く →</a>
+        </div>
+      </div>
+      <div class="card" id="card-pricehub">
+        <div>
+          <div class="kicker">WEB APP #03</div>
+          <h3>AI Price &amp; Prompt Optimizer Hub</h3>
+          <span class="meta-badge">開発者・AI活用者向け</span>
+          <span class="pricing-badge">1日15回無料 / Pro ¥980 / Team ¥2,980/月</span>
+          <p>最新LLM自動追従のAPI月額料金をBatch 50% OFF・日本語トークン係数込みで秒速比較。Pro限定の実LLM 3案マルチ圧縮、Team一括CI/CD API、プリセットKVクラウド同期、SDKコード相互変換を1画面に集約しました。</p>
+        </div>
+        <div class="card-actions">
+          <a class="cta-link" style="flex:1;" data-app-url="pricehub" href="https://ai-price-optimizer.kaitosakaiya.workers.dev" target="_blank" rel="noopener">アプリを開く →</a>
+        </div>
+      </div>
+      <div class="card" id="card-adcompliance">
+        <div>
+          <div class="kicker">WEB APP #04 🆕</div>
+          <h3>AdCompliance Guard</h3>
+          <span class="meta-badge">薬機法・景表法・ステマ規制</span>
+          <span class="pricing-badge">1日3回無料 / Starter ¥4,980〜</span>
+          <p>LP全文とバナー画像内文字（OCR）の法規リスクを自動スキャン。HTML差分検知による継続監視やクライアント提出用チェック済レポートまで一気通貫で生成し、広告炎上と修正コストを防ぎます。</p>
+        </div>
+        <div class="card-actions">
+          <a class="cta-link gold" style="flex:1;" data-app-url="adcompliance" href="https://adcompliance-guard-production.up.railway.app" target="_blank" rel="noopener">アプリを開く →</a>
+        </div>
       </div>
     </div>
 
@@ -365,6 +641,14 @@
       </div>
       <div class="card">
         <div>
+          <div class="kicker">KINDLE BOOK #003 ✨NEW</div>
+          <h3>スマホ脳・先延ばし癖をリセットする「超・集中」時間術</h3>
+          <p>意志力ゼロで勝手に体が動く！1日2時間の自由時間を生み出す「脳科学×環境デザイン」の全技術（Kindle ¥300 / ペーパーバック ¥1,300）。</p>
+        </div>
+        <a class="cta-link gold" href="https://www.amazon.co.jp/dp/B0HSKMLFT8" target="_blank" rel="noopener">Amazonで見る →</a>
+      </div>
+      <div class="card">
+        <div>
           <div class="kicker">LINE STICKERS</div>
           <h3>藍月こはく 公式LINEスタンプ一覧</h3>
           <p>毎日使える癒し系・キュート系＆あけおめスタンプを公開中！</p>
@@ -373,13 +657,14 @@
       </div>
       <div class="card">
         <div>
-          <div class="kicker">YOUTUBE &amp; X</div>
+          <div class="kicker">YOUTUBE / X / THREADS</div>
           <h3>こはくのAI定時退社ラボ</h3>
-          <p>毎日ショート動画でAI時短術を配信中。欲しいツールのリクエストも募集中！</p>
+          <p>毎日ショート動画やSNSでAI時短術・個人開発ツール情報を配信中。リクエストも募集中！</p>
         </div>
         <div class="btn-row" style="margin:0;">
-          <a class="cta-link" style="flex:1;" href="https://www.youtube.com/channel/UCZVli0BGb5g9-XIRWCPY62A" target="_blank" rel="noopener">YouTube</a>
-          <a class="cta-link" style="flex:1;" href="https://x.com/kohaku_Ai_labs" target="_blank" rel="noopener">X (@kohaku_Ai_labs)</a>
+          <a class="cta-link" style="flex:1 1 120px;" href="https://www.youtube.com/channel/UCZVli0BGb5g9-XIRWCPY62A" target="_blank" rel="noopener">YouTube</a>
+          <a class="cta-link" style="flex:1 1 140px;" href="https://x.com/kohaku_Ai_labs" target="_blank" rel="noopener">X (@kohaku_Ai_labs)</a>
+          <a class="cta-link" style="flex:1 1 150px;" href="https://www.threads.net/@kohaku_Ai_labs" target="_blank" rel="noopener">Threads (@kohaku_Ai_labs)</a>
         </div>
       </div>
     </div>
@@ -392,24 +677,578 @@
   <div id="toast" class="toast">コピーしました！</div>
 
   <script>
+    // M5 で AdCompliance Guard 本番URLが確定したらこの定数1箇所と products.json を差し替える
+    const AD_COMPLIANCE_URL = "https://adcompliance-guard-production.up.railway.app";
+    const HUB_CANONICAL_URL = "https://kohaku-ai-lab.github.io/tools/";
+    const MAX_QUERY_TEXT_LEN = 1200;
+    const QUERY_EXCERPT_LEN = 600;
+
+    const FALLBACK_PRODUCTS_CATALOG = {
+      link_hub_url: HUB_CANONICAL_URL,
+      tools: [
+        {
+          id: "tool-scopeguard",
+          app_key: "scopeguard",
+          kicker: "WEB APP #01",
+          category_badge: "フリーランス・制作会社向け",
+          pricing_badge: "無料2案件 / Pro ¥980〜 / Team ¥4,980",
+          cta_label: "アプリを開く →",
+          is_gold: false,
+          title: "ScopeGuard（業務スコープ整理・追加見積アプリ）",
+          url: "https://scopeguard-web-production.up.railway.app",
+          tagline: "追加要望のAI判定・実メール通知・改ざん検知ハッシュ付合意書PDF・承認ポータルで無償対応を防ぐWebアプリ"
+        },
+        {
+          id: "tool-sellsnap",
+          app_key: "sellsnap",
+          kicker: "WEB APP #02",
+          category_badge: "フリマ・EC出品自動化",
+          pricing_badge: "無料枠あり / Pro ¥480〜 / Business ¥1,980",
+          cta_label: "アプリを開く →",
+          is_gold: false,
+          title: "SellSnap（写真AI出品・送料診断アプリ）",
+          url: "https://sellsnap-web-production.up.railway.app",
+          tagline: "商品写真のGemini Vision自動出品生成・4大フリマ最安送料診断・手残り利益比較・Business一括CSV/越境英訳対応Webアプリ"
+        },
+        {
+          id: "tool-ai-price-hub",
+          app_key: "pricehub",
+          kicker: "WEB APP #03",
+          category_badge: "開発者・AI活用者向け",
+          pricing_badge: "1日15回無料 / Pro ¥980 / Team ¥2,980/月",
+          cta_label: "アプリを開く →",
+          is_gold: false,
+          title: "AI Price & Prompt Optimizer Hub（AI API料金比較・圧縮・SDK変換）",
+          url: "https://ai-price-optimizer.kaitosakaiya.workers.dev",
+          tagline: "最新LLM自動追従のAPI料金比較・Pro実LLM 3案圧縮・Team一括CI/CD API・SDK変換ができる開発者向けツール"
+        },
+        {
+          id: "tool-adcompliance",
+          app_key: "adcompliance",
+          kicker: "WEB APP #04 🆕",
+          category_badge: "薬機法・景表法・ステマ規制",
+          pricing_badge: "1日3回無料 / Starter ¥4,980〜",
+          cta_label: "アプリを開く →",
+          is_gold: true,
+          title: "AdCompliance Guard（薬機法・景表法チェッカー）",
+          url: AD_COMPLIANCE_URL,
+          tagline: "LP全文とバナー画像内文字（OCR）の薬機法・景表法リスクを自動スキャン＆継続監視・提出レポート生成するSaaS"
+        }
+      ]
+    };
+
+    const APP_URLS = {
+      scopeguard: "https://scopeguard-web-production.up.railway.app",
+      sellsnap: "https://sellsnap-web-production.up.railway.app",
+      pricehub: "https://ai-price-optimizer.kaitosakaiya.workers.dev",
+      adcompliance: AD_COMPLIANCE_URL
+    };
+
+    const DRAFTS_STORAGE_KEY = "kohaku_hub_drafts_v1";
+    const HISTORY_STORAGE_KEY = "kohaku_hub_history_v1";
+
+    function hydrateAppLinks() {
+      document.querySelectorAll("[data-app-url]").forEach((el) => {
+        const key = el.getAttribute("data-app-url");
+        if (APP_URLS[key]) {
+          el.setAttribute("href", APP_URLS[key]);
+        }
+      });
+    }
+
+    function renderAppCardsFromCatalog(catalog) {
+      const grid = document.getElementById("apps-grid");
+      if (!grid || !catalog || !Array.isArray(catalog.tools)) return;
+      const appTools = catalog.tools.filter((t) => t && t.app_key);
+      if (appTools.length === 0) return;
+
+      appTools.forEach((t) => {
+        if (t.app_key && t.url) {
+          APP_URLS[t.app_key] = t.url;
+        }
+      });
+
+      while (grid.firstChild) {
+        grid.removeChild(grid.firstChild);
+      }
+
+      appTools.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = "card-" + item.app_key;
+
+        const top = document.createElement("div");
+
+        const kicker = document.createElement("div");
+        kicker.className = "kicker";
+        kicker.textContent = item.kicker || "WEB APP";
+        top.appendChild(kicker);
+
+        const h3 = document.createElement("h3");
+        h3.textContent = String(item.title || "").split("（")[0] || item.title || "";
+        top.appendChild(h3);
+
+        if (item.category_badge) {
+          const metaBadge = document.createElement("span");
+          metaBadge.className = "meta-badge";
+          metaBadge.textContent = item.category_badge;
+          top.appendChild(metaBadge);
+        }
+
+        if (item.pricing_badge) {
+          const priceBadge = document.createElement("span");
+          priceBadge.className = "pricing-badge";
+          priceBadge.textContent = item.pricing_badge;
+          top.appendChild(priceBadge);
+        }
+
+        const desc = document.createElement("p");
+        desc.textContent = item.tagline || "";
+        top.appendChild(desc);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const link = document.createElement("a");
+        link.className = "cta-link" + (item.is_gold ? " gold" : "");
+        link.style.flex = "1";
+        link.setAttribute("data-app-url", item.app_key);
+        link.setAttribute("href", item.url || APP_URLS[item.app_key] || "#");
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener");
+        link.textContent = item.cta_label || "アプリを開く →";
+        actions.appendChild(link);
+
+        card.appendChild(top);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+
+      hydrateAppLinks();
+    }
+
+    async function loadAndRenderProductCatalog() {
+      const candidates = ["./content/products.json", "../content/products.json"];
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path, { cache: "no-cache" });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.tools)) {
+              renderAppCardsFromCatalog(json);
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+      renderAppCardsFromCatalog(FALLBACK_PRODUCTS_CATALOG);
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      setTimeout(() => { el.style.display = "none"; }, 1800);
+      setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function copyHubUrl() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(HUB_CANONICAL_URL).then(() => {
+          showToast("公式リンクハブのURLをコピーしました！");
+        }).catch(() => {
+          showToast("URL: " + HUB_CANONICAL_URL);
+        });
+      } else {
+        showToast("URL: " + HUB_CANONICAL_URL);
+      }
+    }
+
+    function shareHubToX() {
+      const text = "登録不要・ブラウザ完結の無料時短ツール3選＆AI Webアプリ4選（ScopeGuard / SellSnap / AI Price Hub / AdCompliance Guard）公式リンクハブ🧪";
+      const intent = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(HUB_CANONICAL_URL);
+      window.open(intent, "_blank", "noopener");
+    }
+
+    function shareHubToThreads() {
+      const text = "登録不要・ブラウザ完結の無料時短ツール3選＆AI Webアプリ4選（ScopeGuard / SellSnap / AI Price Hub / AdCompliance Guard）🧪 " + HUB_CANONICAL_URL;
+      const intent = "https://www.threads.net/intent/post?text=" + encodeURIComponent(text);
+      window.open(intent, "_blank", "noopener");
+    }
+
+    function getToolShareSummary(toolKey) {
+      if (toolKey === "t1") {
+        const out = (document.getElementById("t1-output").value || "").trim();
+        const snippet = out ? out.replace(/\s+/g, " ").slice(0, 80) : "1クリック定型プロンプト生成";
+        return `【定型プロンプト生成】${snippet}｜こはくのAI定時退社ラボ 無料ツール`;
+      }
+      if (toolKey === "t2") {
+        const out = (document.getElementById("t2-text").value || "").trim();
+        const snippet = out ? out.replace(/\s+/g, " ").slice(0, 80) : "コピペ一括整形";
+        return `【テキスト整形】${snippet}｜こはくのAI定時退社ラボ 無料ツール`;
+      }
+      const count = document.getElementById("st-count").textContent || "0";
+      const sum = document.getElementById("st-sum").textContent || "0";
+      return `【雑メモ瞬間集計】抽出${count}件・合計${sum}を1クリックTSV/CSV化！｜こはくのAI定時退社ラボ`;
+    }
+
+    function shareToolResultToX(toolKey) {
+      const text = getToolShareSummary(toolKey);
+      const intent = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(HUB_CANONICAL_URL);
+      window.open(intent, "_blank", "noopener");
+    }
+
+    function shareToolResultToThreads(toolKey) {
+      const text = getToolShareSummary(toolKey) + " " + HUB_CANONICAL_URL;
+      const intent = "https://www.threads.net/intent/post?text=" + encodeURIComponent(text);
+      window.open(intent, "_blank", "noopener");
+    }
+
+    function getActiveTabId() {
+      const active = document.querySelector(".panel.active");
+      return active ? active.id : "t1";
     }
 
     function switchTab(id, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      btn.classList.add("active");
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      if (btn) btn.classList.add("active");
+      saveDrafts();
     }
 
-    function copyText(id) {
+    function saveDrafts() {
+      try {
+        const payload = {
+          t1Type: document.getElementById("t1-type").value,
+          t1Tone: document.getElementById("t1-tone").value,
+          t1Input: document.getElementById("t1-input").value,
+          t2Text: document.getElementById("t2-text").value,
+          t3Input: document.getElementById("t3-input").value,
+          activeTab: getActiveTabId()
+        };
+        localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function restoreDrafts() {
+      try {
+        const raw = localStorage.getItem(DRAFTS_STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.t1Type) document.getElementById("t1-type").value = data.t1Type;
+        if (data.t1Tone) document.getElementById("t1-tone").value = data.t1Tone;
+        if (typeof data.t1Input === "string") document.getElementById("t1-input").value = data.t1Input;
+        if (typeof data.t2Text === "string") document.getElementById("t2-text").value = data.t2Text;
+        if (typeof data.t3Input === "string") document.getElementById("t3-input").value = data.t3Input;
+        if (data.activeTab && document.getElementById(data.activeTab)) {
+          const tabBtn = document.querySelector(`.tab-btn[data-tab="${data.activeTab}"]`);
+          document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.getElementById(data.activeTab).classList.add("active");
+          if (tabBtn) tabBtn.classList.add("active");
+        }
+      } catch (_) {}
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function persistHistory(list) {
+      const pinned = list.filter((item) => item && item.pinned);
+      const unpinned = list.filter((item) => item && !item.pinned).slice(0, 10);
+      const merged = [...pinned, ...unpinned];
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(merged));
+      return merged;
+    }
+
+    function saveHistory(tool, label, text) {
+      const cleaned = String(text || "").trim();
+      if (!cleaned) return;
+      try {
+        const current = loadHistory();
+        const unpinned = current.filter((item) => !item.pinned);
+        if (unpinned.length > 0 && unpinned[0].tool === tool && unpinned[0].text === cleaned) {
+          return;
+        }
+        const entry = {
+          id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
+          tool,
+          label,
+          text: cleaned.slice(0, 4000),
+          pinned: false,
+          savedAt: new Date().toLocaleString("ja-JP", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+        };
+        persistHistory([entry, ...current]);
+        renderHistory();
+      } catch (_) {}
+    }
+
+    function togglePinHistory(id) {
+      try {
+        const next = loadHistory().map((item) => {
+          if (item && item.id === id) {
+            return { ...item, pinned: !item.pinned };
+          }
+          return item;
+        });
+        persistHistory(next);
+        renderHistory();
+        const target = next.find((item) => item && item.id === id);
+        showToast(target && target.pinned ? "📌 ピン留めしました（10件超過でも保持）" : "ピン留めを解除しました");
+      } catch (_) {}
+    }
+
+    function restoreHistoryEntry(entry) {
+      if (!entry) return;
+      if (entry.tool === "t1") {
+        document.getElementById("t1-input").value = entry.text;
+        buildPrompt();
+      } else if (entry.tool === "t2") {
+        document.getElementById("t2-text").value = entry.text;
+      } else if (entry.tool === "t3") {
+        document.getElementById("t3-input").value = entry.text;
+        calcStats();
+      }
+      const btn = document.querySelector(`.tab-btn[data-tab="${entry.tool}"]`);
+      if (btn) switchTab(entry.tool, btn);
+      saveDrafts();
+      showToast("履歴を復元しました！");
+    }
+
+    function deleteHistoryEntry(id) {
+      try {
+        const next = loadHistory().filter((item) => item.id !== id);
+        persistHistory(next);
+        renderHistory();
+      } catch (_) {}
+    }
+
+    function clearHistory() {
+      try {
+        const pinned = loadHistory().filter((item) => item && item.pinned);
+        if (pinned.length > 0) {
+          persistHistory(pinned);
+          showToast("ピン留め以外を消去しました（📌固定項目は保持）");
+        } else {
+          localStorage.removeItem(HISTORY_STORAGE_KEY);
+          showToast("履歴を消去しました");
+        }
+        renderHistory();
+      } catch (_) {}
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("history-list");
+      if (!container) return;
+      while (container.firstChild) {
+        container.removeChild(container.firstChild);
+      }
+      const rawItems = loadHistory();
+      const items = [
+        ...rawItems.filter((item) => item && item.pinned),
+        ...rawItems.filter((item) => item && !item.pinned)
+      ];
+      if (items.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "history-empty";
+        empty.textContent = "まだ履歴はありません。ツールでコピー・整形・アプリ連携を行うと自動保存されます（📌ピン留めした項目は10件超過でも保持されます）。";
+        container.appendChild(empty);
+        return;
+      }
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "history-item" + (item.pinned ? " pinned" : "");
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+
+        if (item.pinned) {
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "pin-badge";
+          pinBadge.textContent = "📌 固定中";
+          meta.appendChild(pinBadge);
+        }
+
+        const title = document.createElement("strong");
+        title.textContent = `[${item.savedAt || ""}] ${item.label || item.tool}`;
+        meta.appendChild(title);
+
+        const preview = document.createElement("div");
+        preview.className = "history-preview";
+        const singleLine = String(item.text || "").replace(/\s+/g, " ");
+        const singleLineChars = Array.from(singleLine);
+        preview.textContent = singleLineChars.length > 70 ? singleLineChars.slice(0, 70).join("") + "..." : singleLine;
+        meta.appendChild(preview);
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "6px";
+        actions.style.flexWrap = "wrap";
+
+        const btnPin = document.createElement("button");
+        btnPin.type = "button";
+        btnPin.className = item.pinned ? "btn btn-gold" : "btn";
+        btnPin.style.padding = "6px 10px";
+        btnPin.style.fontSize = "12px";
+        btnPin.textContent = item.pinned ? "📌 解除" : "📌 ピン留め";
+        btnPin.addEventListener("click", () => togglePinHistory(item.id));
+
+        const btnRestore = document.createElement("button");
+        btnRestore.type = "button";
+        btnRestore.className = "btn btn-primary";
+        btnRestore.style.padding = "6px 10px";
+        btnRestore.style.fontSize = "12px";
+        btnRestore.textContent = "復元";
+        btnRestore.addEventListener("click", () => restoreHistoryEntry(item));
+
+        const btnCopy = document.createElement("button");
+        btnCopy.type = "button";
+        btnCopy.className = "btn";
+        btnCopy.style.padding = "6px 10px";
+        btnCopy.style.fontSize = "12px";
+        btnCopy.textContent = "コピー";
+        btnCopy.addEventListener("click", () => {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(item.text).then(() => {
+              showToast("履歴をコピーしました！");
+            }).catch(() => {
+              showToast("自動コピーが拒否されました（復元ボタンからご利用ください）");
+            });
+          } else {
+            showToast("この環境では自動コピー非対応です（復元ボタンからご利用ください）");
+          }
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn";
+        btnDel.style.padding = "6px 10px";
+        btnDel.style.fontSize = "12px";
+        btnDel.textContent = "削除";
+        btnDel.addEventListener("click", () => deleteHistoryEntry(item.id));
+
+        actions.appendChild(btnPin);
+        actions.appendChild(btnRestore);
+        actions.appendChild(btnCopy);
+        actions.appendChild(btnDel);
+
+        row.appendChild(meta);
+        row.appendChild(actions);
+        container.appendChild(row);
+      });
+    }
+
+    function sliceByCodePoints(str, limit) {
+      return Array.from(String(str || "")).slice(0, limit).join("");
+    }
+
+    function copyText(id, toolKey, label) {
       const val = document.getElementById(id).value;
       if (!val.trim()) { showToast("コピーする内容が空です"); return; }
-      navigator.clipboard.writeText(val).then(() => showToast("クリップボードにコピーしました！"));
+      const sourceText = toolKey === "t1"
+        ? (document.getElementById("t1-input").value.trim() || val)
+        : toolKey === "t3"
+        ? (document.getElementById("t3-input").value.trim() || val)
+        : val;
+      saveHistory(toolKey || getActiveTabId(), label || "コピー", sourceText);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(val).then(() => {
+          showToast("クリップボードにコピーしました！");
+        }).catch(() => {
+          showToast("自動コピーが拒否されました（テキスト欄から手動コピーしてください）");
+        });
+      } else {
+        showToast("自動コピー非対応環境です（テキスト欄から手動コピーしてください）");
+      }
+    }
+
+    function openApp(appKey) {
+      const targetUrl = APP_URLS[appKey];
+      if (!targetUrl) return;
+      window.open(targetUrl, "_blank", "noopener");
+    }
+
+    function buildAppHandoffUrl(appKey, text) {
+      const base = (APP_URLS[appKey] || "").replace(/\/+$/, "");
+      const rawStr = String(text || "");
+      const codePoints = Array.from(rawStr);
+      const isLong = codePoints.length > MAX_QUERY_TEXT_LEN;
+      const queryText = isLong ? codePoints.slice(0, QUERY_EXCERPT_LEN).join("") : rawStr;
+
+      if (appKey === "pricehub") {
+        return {
+          url: `${base}/?prompt=${encodeURIComponent(queryText)}#optimizer`,
+          isLong
+        };
+      }
+      if (appKey === "sellsnap") {
+        const firstLineRaw = (queryText.split(/\r?\n/).find((l) => l.trim()) || "出品商品メモ").trim();
+        const firstLine = sliceByCodePoints(firstLineRaw, 60);
+        return {
+          url: `${base}/?name=${encodeURIComponent(firstLine)}&notes=${encodeURIComponent(queryText)}`,
+          isLong
+        };
+      }
+      // ScopeGuard & AdCompliance Guard both accept /?text=...
+      return {
+        url: `${base}/?text=${encodeURIComponent(queryText)}`,
+        isLong
+      };
+    }
+
+    function sendToApp(appKey, sourceId, appLabel) {
+      const el = document.getElementById(sourceId);
+      let text = (el ? el.value : "").trim();
+      if (!text && sourceId === "t3-output") {
+        text = (document.getElementById("t3-input").value || "").trim();
+      }
+      if (!text) {
+        if (appKey === "pricehub") {
+          window.open(`${APP_URLS.pricehub}/#optimizer`, "_blank", "noopener");
+          return;
+        }
+        showToast("先にテキストを作成・入力してください");
+        return;
+      }
+      const toolKey = sourceId.startsWith("t1") ? "t1" : sourceId.startsWith("t2") ? "t2" : "t3";
+      saveHistory(toolKey, `${appLabel} 連携`, text);
+      const handoff = buildAppHandoffUrl(appKey, text);
+      if (handoff.url) {
+        window.open(handoff.url, "_blank", "noopener");
+        const hasClipboard = Boolean(navigator.clipboard && typeof navigator.clipboard.writeText === "function");
+        if (handoff.isLong) {
+          if (hasClipboard) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast(`長文(${text.length}字)のため全文をクリップボードにコピーしました！先頭${QUERY_EXCERPT_LEN}字を引き継いで ${appLabel} を開きました`);
+            }).catch(() => {
+              showToast(`先頭${QUERY_EXCERPT_LEN}字を引き継いで ${appLabel} を開きました（全文の自動コピーが拒否されたため、必要時は手動でコピーしてください）`);
+            });
+          } else {
+            showToast(`先頭${QUERY_EXCERPT_LEN}字を引き継いで ${appLabel} を開きました（自動コピー非対応環境のため、全文が必要な場合は手動でコピーしてください）`);
+          }
+        } else {
+          if (hasClipboard) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          showToast(`${appLabel} へテキストを自動入力して開きました！`);
+        }
+      }
+    }
+
+    function sendToPriceHub(sourceId) {
+      sendToApp("pricehub", sourceId, "AI Price Hub");
+    }
+
+    function sendToAppWithClipboard(appKey, sourceId, appLabel) {
+      sendToApp(appKey, sourceId, appLabel);
     }
 
     function buildPrompt() {
@@ -446,6 +1285,8 @@
         txt = txt.replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).replace(/　/g, " ");
       }
       el.value = txt;
+      saveDrafts();
+      if (txt.trim()) saveHistory("t2", `コピペ整形 (${mode})`, txt);
       showToast("整形しました！");
     }
 
@@ -475,10 +1316,17 @@
       const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const rows = lines.map(l => l.split(/[\s,、]+/).map(c => mode === "csv" && c.includes(",") ? `"${c}"` : c).join(sep));
       document.getElementById("t3-output").value = rows.join("\n");
+      saveDrafts();
+      saveHistory("t3", `表変換 (${mode.toUpperCase()})`, txt);
       showToast(mode.toUpperCase() + " に変換しました！");
     }
 
+    hydrateAppLinks();
+    loadAndRenderProductCatalog();
+    restoreDrafts();
     buildPrompt();
+    calcStats();
+    renderHistory();
   </script>
 </body>
 </html>

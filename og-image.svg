@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b" />
+      <stop offset="55%" stop-color="#131f3d" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="1100" cy="90" r="220" fill="#38bdf8" fill-opacity="0.08" />
+  <circle cx="120" cy="560" r="180" fill="#facc15" fill-opacity="0.07" />
+
+  <!-- Top Header Badge -->
+  <rect x="60" y="42" width="440" height="38" rx="19" fill="#facc15" />
+  <text x="280" y="67" fill="#0f172a" font-family="'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif" font-size="18" font-weight="bold" text-anchor="middle">完全無料・登録不要・ブラウザ完結ツール3選＋AIアプリ4選</text>
+
+  <!-- Official Account Pill -->
+  <rect x="880" y="42" width="260" height="38" rx="19" fill="#0b132b" stroke="#38bdf8" stroke-width="2" />
+  <text x="1010" y="67" fill="#38bdf8" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">@kohaku_Ai_labs</text>
+
+  <!-- Main Title -->
+  <text x="60" y="138" fill="#f8fafc" font-family="'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif" font-size="44" font-weight="bold">こはくのAI定時退社ラボ｜公式リンクハブ</text>
+  <text x="60" y="178" fill="#cbd5e1" font-family="'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif" font-size="22">日々のムダ作業と収益ロスを仕組みで消す個人開発ツール＆Webアプリ集</text>
+
+  <!-- 4 Product Cards Grid (2x2) -->
+  <!-- Card 1: ScopeGuard -->
+  <rect x="60" y="210" width="525" height="145" rx="16" fill="#0b132b" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" />
+  <text x="86" y="244" fill="#38bdf8" font-family="sans-serif" font-size="14" font-weight="bold">WEB APP #01 · 無料2案件 / Pro ¥980〜 / Team ¥4,980</text>
+  <text x="86" y="278" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold">🛡️ ScopeGuard</text>
+  <text x="86" y="312" fill="#cbd5e1" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="17">追加要望AI判定・実メール通知・改ざん検知ハッシュ付合意書PDF</text>
+  <text x="86" y="338" fill="#94a3b8" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="15">受託制作の無償対応を防ぎ、専用ポータルで即承認完結</text>
+
+  <!-- Card 2: SellSnap -->
+  <rect x="615" y="210" width="525" height="145" rx="16" fill="#0b132b" fill-opacity="0.88" stroke="#10b981" stroke-opacity="0.55" stroke-width="2" />
+  <text x="641" y="244" fill="#34d399" font-family="sans-serif" font-size="14" font-weight="bold">WEB APP #02 · 無料枠あり / Pro ¥480〜 / Business ¥1,980</text>
+  <text x="641" y="278" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold">📦 SellSnap</text>
+  <text x="641" y="312" fill="#cbd5e1" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="17">写真Vision自動出品・4大フリマ最安送料＆手残り利益比較</text>
+  <text x="641" y="338" fill="#94a3b8" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="15">Business一括CSV・複数枚比較・越境EC英訳・損益集計対応</text>
+
+  <!-- Card 3: AI Price Hub -->
+  <rect x="60" y="376" width="525" height="145" rx="16" fill="#0b132b" fill-opacity="0.88" stroke="#818cf8" stroke-opacity="0.6" stroke-width="2" />
+  <text x="86" y="410" fill="#a5b4fc" font-family="sans-serif" font-size="14" font-weight="bold">WEB APP #03 · 1日15回無料 / Pro ¥980 / Team ¥2,980/月</text>
+  <text x="86" y="444" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold">⚡ AI Price &amp; Prompt Optimizer Hub</text>
+  <text x="86" y="478" fill="#cbd5e1" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="17">最新LLM自動追従のAPI料金比較・実LLM 3案圧縮・SDK変換</text>
+  <text x="86" y="504" fill="#94a3b8" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="15">Team / CI-CD 一括API＆共有プリセット対応</text>
+
+  <!-- Card 4: AdCompliance Guard -->
+  <rect x="615" y="376" width="525" height="145" rx="16" fill="#0b132b" fill-opacity="0.88" stroke="#facc15" stroke-opacity="0.7" stroke-width="2" />
+  <text x="641" y="410" fill="#facc15" font-family="sans-serif" font-size="14" font-weight="bold">WEB APP #04 · 1日3回無料 / Starter ¥4,980〜</text>
+  <text x="641" y="444" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold">⚖️ AdCompliance Guard</text>
+  <text x="641" y="478" fill="#cbd5e1" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="17">LP全文＆バナーOCRの薬機法・景表法・ステマ規制チェック</text>
+  <text x="641" y="504" fill="#94a3b8" font-family="'BIZ UDPGothic','Meiryo',sans-serif" font-size="15">HTML差分継続監視＆クライアント提出用レポート出力</text>
+
+  <!-- Bottom CTA Bar -->
+  <rect x="60" y="544" width="1080" height="54" rx="12" fill="url(#accentGrad)" />
+  <text x="600" y="578" fill="#0b132b" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">🔗 https://kohaku-ai-lab.github.io/tools/  |  X / Threads: @kohaku_Ai_labs</text>
+</svg>
