@@ -95,5 +95,39 @@
       "url": "https://line.me/S/sticker/37971150",
       "tagline": "ほっこり可愛いLINEスタンプ第2弾"
     }
+  ],
+  "notes": [
+    {
+      "id": "note-001",
+      "title": "美容・健康LPの薬機法NG表現→安全言い換え50選＆出稿前チェックリスト",
+      "url": "https://note.com/ak_laboratory/n/nc3fb9fdd364e",
+      "tagline": "先着¥980 / AdCompliance Guard 初月50%OFFコード LAUNCH50 特典付き"
+    },
+    {
+      "id": "note-002",
+      "title": "フリーランスの「ちょっとだけ修正」タダ働きを防ぐ追加見積り返信テンプレ30選",
+      "url": "https://note.com/ak_laboratory/n/n477bd8150ec1",
+      "tagline": "先着¥680 / ScopeGuard 初月50%OFFコード LAUNCH50 特典付き"
+    }
+  ],
+  "services": [
+    {
+      "id": "coconala-001",
+      "title": "LP・SNS広告の薬機法／景表法 安全添削レポート代行",
+      "url": "https://coconala.com/services/4566979",
+      "tagline": "¥3,000〜 / NG懸念抽出＋安全言い換え3案＋提出用レポート納品"
+    },
+    {
+      "id": "coconala-002",
+      "title": "4大フリマ出品文＆最安送料・利益表 5商品パック",
+      "url": "https://coconala.com/services/4566985",
+      "tagline": "¥2,500 / メルカリ・Yahoo!・ラクマ・ヤフオク!4販路最適化"
+    },
+    {
+      "id": "coconala-003",
+      "title": "CSV・Excelの集計とグラフ化 1クリック自動化ツール開発",
+      "url": "https://coconala.com/services/4509045",
+      "tagline": "EC・POS・販売データの集計表＋推移グラフExcelを自動生成"
+    }
   ]
 }
